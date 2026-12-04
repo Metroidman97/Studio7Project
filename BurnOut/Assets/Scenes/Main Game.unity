@@ -2320,7 +2320,7 @@ MonoBehaviour:
   burnSpeedMultiplier: 1
   restoreSpeedModifier: 1
   nightTimerModifier: 1
-  debugMode: 1
+  debugMode: 0
   candleMeters:
   - {fileID: 1403959457}
   - {fileID: 1491795074}
@@ -12940,7 +12940,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3258837024543671790, guid: 777d3d5b4ecbfc84286e01921a7b1f06, type: 3}
       propertyPath: burnSpeed
-      value: 0.07
+      value: 0.05
       objectReference: {fileID: 0}
     - target: {fileID: 3258837024543671790, guid: 777d3d5b4ecbfc84286e01921a7b1f06, type: 3}
       propertyPath: taskObject
