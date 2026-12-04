@@ -203,7 +203,7 @@ GameObject:
   - component: {fileID: 193129114}
   - component: {fileID: 193129113}
   m_Layer: 0
-  m_Name: Slot2
+  m_Name: ContinueGame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -273,6 +273,30 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1045999720}
+        m_TargetAssemblyTypeName: Slots_menu, Assembly-CSharp
+        m_MethodName: SetContinueGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1045999720}
+        m_TargetAssemblyTypeName: Slots_menu, Assembly-CSharp
+        m_MethodName: ComeFromMenu
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1045999720}
         m_TargetAssemblyTypeName: Slots_menu, Assembly-CSharp
         m_MethodName: OpenLevel
@@ -481,7 +505,7 @@ GameObject:
   - component: {fileID: 338474182}
   - component: {fileID: 338474181}
   m_Layer: 0
-  m_Name: Slot3
+  m_Name: EndlessMode
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -551,6 +575,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1045999720}
+        m_TargetAssemblyTypeName: Slots_menu, Assembly-CSharp
+        m_MethodName: SetEndlessMode
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1045999720}
         m_TargetAssemblyTypeName: Slots_menu, Assembly-CSharp
         m_MethodName: OpenLevel
@@ -1227,7 +1263,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: New Game
+  m_text: Load Game
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -1361,9 +1397,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'New Game
-
-'
+  m_text: Endless Mode
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -2024,6 +2058,7 @@ MonoBehaviour:
   nightNumber: 3
   newGame: 0
   endlessMode: 0
+  isFromMainMenu: 1
 --- !u!4 &1611718155
 Transform:
   m_ObjectHideFlags: 0
@@ -2052,7 +2087,7 @@ GameObject:
   - component: {fileID: 1876522461}
   - component: {fileID: 1876522460}
   m_Layer: 0
-  m_Name: Slot1
+  m_Name: NewGame
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2122,6 +2157,18 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
+      - m_Target: {fileID: 1045999720}
+        m_TargetAssemblyTypeName: Slots_menu, Assembly-CSharp
+        m_MethodName: SetNewGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
       - m_Target: {fileID: 1045999720}
         m_TargetAssemblyTypeName: Slots_menu, Assembly-CSharp
         m_MethodName: OpenLevel
