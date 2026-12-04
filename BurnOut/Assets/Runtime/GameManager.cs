@@ -9,6 +9,8 @@ public class GameManager : MonoBehaviour
 
     public GameObject loseScreen;
 
+    public GameObject finishScreen;
+
     // Enum for difficulty states
     public enum Difficulty
     {
@@ -18,7 +20,7 @@ public class GameManager : MonoBehaviour
     }
 
     // Counter for the current night. Will be used to select difficulty.
-    public int nightCounter = 1;
+    public int nightCounter;
 
     private int activeTasks = 4;
 
@@ -44,8 +46,8 @@ public class GameManager : MonoBehaviour
 
     public bool newGame = false;
 
-    // Timer for how long the player lasts in endless mode
-    public float endlessTimer = 0;
+    // Timer object for endless mode
+    public GameObject endlessTimer;
 
     public float endlessHighScore;
 
@@ -57,6 +59,8 @@ public class GameManager : MonoBehaviour
     private bool gameIsGoing = false;
 
     private bool nightStarted = true;
+
+    private bool isFromMainMenu = false;
 
     private void Awake()
     {
@@ -72,6 +76,7 @@ public class GameManager : MonoBehaviour
             newGame = saveDataManager.newGame;
             endlessMode = saveDataManager.endlessMode;
             nightCounter = saveDataManager.nightNumber;
+            isFromMainMenu = saveDataManager.isFromMainMenu;
         }
         else
         {
@@ -81,14 +86,17 @@ public class GameManager : MonoBehaviour
             nightCounter = 1;
         }
 
-        if (!newGame && !endlessMode)
+        if (!newGame && !endlessMode && isFromMainMenu)
         {
             // Only load data when coming from the main menu
-            //nightCounter = LoadMainGameData();
+            saveDataManager.isFromMainMenu = false;
+            nightCounter = LoadMainGameData();
+            saveDataManager.nightNumber = nightCounter;
         }
         else if (newGame && !endlessMode)
         {
-            nightCounter = 1;
+            //nightCounter = 1;
+            saveDataManager.newGame = false;
         }
         
 
@@ -96,12 +104,17 @@ public class GameManager : MonoBehaviour
         if (endlessMode)
         {
             GameObject.Find("NightInfo").GetComponent<NightTimer>().ActivateEndlessMode();
+            endlessTimer.SetActive(true);
+            endlessTimer.GetComponent<EndlessModeTimer>().StartTimer();
             difficulty = Difficulty.Easy;   // Set the difficulty to easy at the start of endless mode
             endlessHighScore = LoadEndlessScore();
+            endlessTimer.GetComponent<EndlessModeTimer>().DisplayHighScore(endlessHighScore);
         }
         else if (!endlessMode)
         {
+            GameObject.Find("NightInfo").GetComponent<NightTimer>().nightCounter.text = "Night: " + nightCounter;
             activeTasks = SetNightDifficulty();   // Set the difficulty on the specific night when not playing in endless mode
+            endlessTimer.SetActive(false);
         }
     }
 
@@ -110,6 +123,12 @@ public class GameManager : MonoBehaviour
     {
         winScreen.SetActive(false);
         loseScreen.SetActive(false);
+        finishScreen.SetActive(false);
+
+        if (nightCounter == 6)
+        {
+            finishScreen.SetActive(true);
+        }
 
         
 
@@ -236,7 +255,12 @@ public class GameManager : MonoBehaviour
     {
         if (gameIsGoing)
         {
-            SaveMainGameData(nightCounter); // Save the data before incrementing the night counter, so it doesn't go above 5
+            nightCounter++; // Increment the night counter one before saving, so the game will load the next night
+            if (nightCounter >= 5)
+            {
+                nightCounter = 5;   // Prevent the night counter from going above 5, so the 6th night isn't saved and the highest night that can be loaded is 5
+            }
+            SaveMainGameData(nightCounter);
             saveDataManager.nightNumber++;
             if (saveDataManager.nightNumber >= 6)
             {
@@ -256,6 +280,16 @@ public class GameManager : MonoBehaviour
 
     public void RestartLevel()
     {
+        if (endlessMode)
+        {
+            endlessTimer.GetComponent<EndlessModeTimer>().StopTimer();
+            float currentTime = endlessTimer.GetComponent<EndlessModeTimer>().GetTime();
+
+            if (currentTime > endlessHighScore)
+            {
+                SaveSystem.SaveEndlessHiScore(currentTime);
+            }
+        }
         // Include logic for winning the game if the night counter reaches night 6
         Time.timeScale = 1;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
@@ -326,5 +360,10 @@ public class GameManager : MonoBehaviour
     public void SaveMainGameData(int nightNum)
     {
         SaveSystem.SaveMainGame(nightNum);
+    }
+
+    public void ReturnToMenu()
+    {
+        SceneManager.LoadScene(0);
     }
 }

@@ -52,7 +52,7 @@ public static class SaveSystem
         if (!File.Exists(endlessFilePath))
         {
             Debug.LogWarning("Endless mode save file not found");
-            return float.NaN;
+            return 0f;
         }
         float.TryParse(File.ReadAllText(endlessFilePath), out float result);
         return result;

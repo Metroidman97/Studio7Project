@@ -8,13 +8,16 @@ public class SaveDataManager : MonoBehaviour
     public static SaveDataManager Instance { get; private set; }
 
     // Default night number is 1, which is for night 1
-    public int nightNumber = 1;
+    public int nightNumber;
 
     // By default, game is not a new game. If new game is true, do not load save file
-    public bool newGame = false;
+    public bool newGame;
 
     // By default, endless mode is disabled
-    public bool endlessMode = false;
+    public bool endlessMode;
+
+    // Check if coming from the main menu or not
+    public bool isFromMainMenu;
 
     private void Awake()
     {
