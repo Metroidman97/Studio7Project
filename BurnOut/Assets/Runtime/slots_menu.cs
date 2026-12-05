@@ -44,5 +44,6 @@ public class Slots_menu : MonoBehaviour
     {
         saveDataManager.endlessMode = true;
         saveDataManager.newGame = false;
+        saveDataManager.nightNumber = 5;
     }
 }
